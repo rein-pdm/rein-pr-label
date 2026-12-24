@@ -1,9 +1,14 @@
-import { Result } from "./label/result.struct";
 import { run_script } from "./label/run_script";
 
 interface Input {
   /** The link of the pull request: a full URL or owner/repo#N. */
   pr: string;
+}
+
+interface Judged {
+  /** The word that the script prints, or failed when it exits nonzero. With
+   * a judged kind it never prints unclear, so rein refuses that answer. */
+  word: "labelled" | "skipped" | "failed";
 }
 
 /** Judge the kind of a pull request whose title names none, then label it. */
@@ -18,13 +23,7 @@ export default async function judge_kind({ pr }: Input) {
     does the pull request mainly do?`);
 
   /** What did label-pr.sh do, with the judged kind? */
-  const result: Result = await request(run_script(pr=pr, kind=`${kind}`));
-
-  // The script never prints unclear for a judged kind: a wrong answer.
-
-  if (result.word === "unclear") {
-    return `failed`;
-  }
+  const result: Judged = await request(run_script(pr=pr, kind=`${kind}`));
 
   return `${result.word}`;
 }
