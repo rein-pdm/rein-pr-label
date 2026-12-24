@@ -1,0 +1,31 @@
+import { judge_kind } from "./judge_kind";
+
+interface Input {
+  /** The link of the pull request: a full URL or owner/repo#N. */
+  pr: string;
+}
+
+/**
+ * Give a pull request one kind label. scripts/label-pr.sh holds the rule and
+ * reads the kind from the title. Only a title that names no kind needs a
+ * judgment. The last text is one word: labelled or skipped. A label never
+ * blocks the caller, so a failure is skipped.
+ */
+@timeout("5m")
+export default async function main({ pr }: Input) {
+  /** What did label-pr.sh print for the PR? */
+  const result: "labelled" | "skipped" | "unclear" = await request(`Run
+    these two lines, and nothing else:
+      P="$(readlink -f ~/.config/rein/programs/npm/node_modules/pr-label)"
+      bash "$P/scripts/label-pr.sh" "${pr}"
+    Answer the one word it prints. If it exits nonzero, answer skipped.`);
+
+  switch (result) {
+    case "labelled":
+      return `labelled`;
+    case "skipped":
+      return `skipped`;
+    case "unclear":
+      return judge_kind(pr=pr);
+  }
+}

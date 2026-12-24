@@ -1,0 +1,23 @@
+{
+  "name": "pr-label",
+  "version": "0.1.0",
+  "description": "Give a pull request one kind label: bug, enhancement, documentation or maintenance.",
+  "license": "MIT",
+  "private": true,
+  "repository": "github:tupe12334/rein-pr-label",
+  "keywords": [
+    "rein",
+    "rein-program",
+    "github",
+    "pull-requests"
+  ],
+  "files": [
+    "**/*.rein",
+    "scripts/",
+    "README.md",
+    "rein.json"
+  ],
+  "engines": {
+    "rein": "^0.1.39"
+  }
+}
