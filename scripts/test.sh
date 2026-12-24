@@ -66,6 +66,17 @@ REPO=$read_only;                 check "read only" "" skipped ""
 PATH="$tmp:$PATH" bash "$here/label-pr.sh" 'o/r#7;id' >/dev/null 2>&1 &&
   { echo "FAIL bad ref accepted"; fail=1; }
 
+# A failure names its cause, the next step and a run code on stderr.
+PR=$(pr 'chore: y')
+REPO=$admin
+LABEL_ERROR='HTTP 502'
+err=$(PATH="$tmp:$PATH" bash "$here/label-pr.sh" 'o/r#7' 2>&1 >/dev/null)
+LABEL_ERROR=
+case $err in
+  *'HTTP 502'*'of o/r#7. Check gh auth status'*'Run code: '[0-9]*) ;;
+  *) echo "FAIL failure text: $err"; fail=1 ;;
+esac
+
 # walk <name> <want text> <answers...>
 walk() {
   name=$1 want=$2; shift 2
@@ -75,6 +86,7 @@ walk() {
 }
 walk "labelled" '"instruction":"labelled","kind":"done"' --answer main.result=labelled
 walk "skipped" '"instruction":"skipped","kind":"done"' --answer main.result=skipped
+walk "failed" '"instruction":"failed","kind":"done"' --answer main.result=failed
 walk "judged" 'label-pr.sh\" \"o/r#7\" \"bug\"' --answer main.result=unclear \
   --answer judge_kind.kind=bug
 [ "$fail" -eq 0 ] && echo "ok: pr-label tests passed"
