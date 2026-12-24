@@ -28,7 +28,7 @@ skip() {
 
 usage() {
   echo "label-pr.sh: $1" >&2
-  echo "usage: label-pr.sh <pr-url | owner/repo#N> [check | <kind>]." "Run code: $run_code" >&2
+  echo "usage: label-pr.sh <pr-url | owner/repo#N> [- | check | <kind>]." "Run code: $run_code" >&2
   exit 2
 }
 

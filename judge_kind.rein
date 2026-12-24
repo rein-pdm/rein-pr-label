@@ -20,5 +20,11 @@ export default async function judge_kind({ pr }: Input) {
   /** What did label-pr.sh do, with the judged kind? */
   const result: Result = await request(run_script(pr=pr, kind=`${kind}`));
 
+  // The script never prints unclear for a judged kind: a wrong answer.
+
+  if (result.word === "unclear") {
+    return `failed`;
+  }
+
   return `${result.word}`;
 }

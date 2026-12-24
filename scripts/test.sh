@@ -104,5 +104,8 @@ walk "judged" 'label-pr.sh\" \"o/r#7\" \"bug\"' --answer 'main.result={"word":"u
 walk "judged, failed" '"instruction":"failed","kind":"done"' \
   --answer 'main.result={"word":"unclear"}' --answer judge_kind.kind=bug \
   --answer 'judge_kind.result={"word":"failed"}'
+walk "judged, still unclear" '"instruction":"failed","kind":"done"' \
+  --answer 'main.result={"word":"unclear"}' --answer judge_kind.kind=bug \
+  --answer 'judge_kind.result={"word":"unclear"}'
 [ "$fail" -eq 0 ] && echo "ok: pr-label tests passed"
 exit "$fail"
