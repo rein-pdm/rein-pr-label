@@ -1,0 +1,6 @@
+/** What did label-pr.sh do with the pull request? */
+export default interface Result {
+  /** The word that the script prints, or failed when it exits nonzero. Its
+   * header says what each word means. */
+  word: "labelled" | "skipped" | "unclear" | "failed";
+}

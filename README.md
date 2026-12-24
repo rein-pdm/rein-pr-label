@@ -5,7 +5,7 @@ A [Rein](https://github.com/rein-lang/rein) program. It gives a pull request one
 ## Install
 
 ```sh
-rein install -g "pr-label@git+https://github.com/tupe12334/rein-pr-label.git#v0.1.0"
+rein install -g "pr-label@git+https://github.com/tupe12334/rein-pr-label.git#v0.2.0"
 ```
 
 ## Labels
@@ -25,14 +25,14 @@ The title gives the kind. A judgment is asked only when the title names none.
 
 ## Answer
 
-One word: `labelled` or `skipped`. A failure is `skipped`, because a label never blocks the caller.
+One word: `labelled`, `skipped` or `failed`. The script prints the reason of a skip on stderr, and the cause and a run code of a failure. A caller goes on after `failed`, because a label never blocks.
 
 ## Use
 
 ```ts
 import { main as pr_label } from "pr-label";
 
-const label: "labelled" | "skipped" = await pr_label(pr=pr);
+const label: "labelled" | "skipped" | "failed" = await pr_label(pr=pr);
 ```
 
 `scripts/label-pr.sh <pr> check` changes nothing. It prints `missing` when a run has work to do, so a caller can skip the program on a labelled pull request.
