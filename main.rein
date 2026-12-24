@@ -1,6 +1,6 @@
 import { Result } from "./label/result.struct";
 import { run_script } from "./label/run_script";
-import { judge_kind } from "./label/judge_kind";
+import { judge_kind } from "./judge_kind";
 
 interface Input {
   /** The link of the pull request: a full URL or owner/repo#N. */

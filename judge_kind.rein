@@ -1,5 +1,5 @@
-import { Result } from "./result.struct";
-import { run_script } from "./run_script";
+import { Result } from "./label/result.struct";
+import { run_script } from "./label/run_script";
 
 interface Input {
   /** The link of the pull request: a full URL or owner/repo#N. */
