@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Give a pull request one kind label. The one place for this rule.
-# label-pr.sh <pr-url | owner/repo#N>          label it by its title
+# label-pr.sh <pr-url | owner/repo#N> [-]      label it by its title
 # label-pr.sh <pr-url | owner/repo#N> <kind>   label it with a judged kind
 # label-pr.sh <pr-url | owner/repo#N> check    change nothing
 # Prints one word:
@@ -17,7 +17,7 @@ set -euo pipefail
 
 run_code="$(date -u +%s)-$$"
 # Every failed command ends here, after its own error text.
-trap 'echo "label-pr.sh: could not read or set the label of ${1-}. The line above has the cause: fix it, or run this again later for a GitHub server error. Run code: $run_code" >&2' ERR
+trap 'echo "label-pr.sh: could not read or set the label of ${1-}. See the gh error above, if any. Fix it, or run this again later for a GitHub server error. Run code: $run_code" >&2' ERR
 
 # skip <why>: the normal end of a PR that gets no label, with its reason.
 skip() {
@@ -33,6 +33,7 @@ usage() {
 }
 
 ref=${1-} mode=${2-}
+[[ $mode != - ]] || mode=
 if [[ $ref =~ ^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/pull/([0-9]+)/?$ ||
   $ref =~ ^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#([0-9]+)$ ]]; then
   repo=${BASH_REMATCH[1]} number=${BASH_REMATCH[2]}

@@ -1,0 +1,15 @@
+interface Input {
+  /** The link of the pull request: a full URL or owner/repo#N. */
+  pr: string;
+  /** The judged kind, or - to read the kind from the title. */
+  kind: string;
+}
+
+/** The text of the label step: the one place that runs label-pr.sh. */
+export default function run_script({ pr, kind }: Input) {
+  return `Run these two lines, and nothing else:
+      P="$(readlink -f ~/.config/rein/programs/npm/node_modules/pr-label)"
+      bash "$P/scripts/label-pr.sh" "${pr}" "${kind}"
+    Answer word with the one word it prints. If it exits nonzero, answer
+    word failed.`;
+}

@@ -43,7 +43,7 @@ new="repos/o/r/labels -f name=maintenance -f color=c5def5"
 REPO=$admin
 PR=$(pr 'fix(x): y');            check "fix" "" labelled "$(add bug)"
 PR=$(pr 'Feat!: y');             check "feat" "" labelled "$(add enhancement)"
-PR=$(pr 'docs: y');              check "docs" "" labelled "$(add documentation)"
+PR=$(pr 'docs: y');              check "docs" - labelled "$(add documentation)"
 PR=$(pr 'chore: y');             check "new label" "" labelled "$new;$(add maintenance)"
                                  check "check writes nothing" check missing ""
 PR=$(pr 'Fix the $(id) thing');  check "no kind" "" unclear ""
@@ -73,7 +73,7 @@ LABEL_ERROR='HTTP 502'
 err=$(PATH="$tmp:$PATH" bash "$here/label-pr.sh" 'o/r#7' 2>&1 >/dev/null)
 LABEL_ERROR=
 case $err in
-  *'HTTP 502'*'of o/r#7. The line above has the cause'*'Run code: '[0-9]*) ;;
+  *'HTTP 502'*'of o/r#7. See the gh error above'*'Run code: '[0-9]*) ;;
   *) echo "FAIL failure text: $err"; fail=1 ;;
 esac
 
@@ -96,10 +96,13 @@ walk() {
     --input pr=o/r#7 "$@" 2>&1)
   case $out in *"$want"*) ;; *) echo "FAIL walk $name: $out"; fail=1 ;; esac
 }
-walk "labelled" '"instruction":"labelled","kind":"done"' --answer main.result=labelled
-walk "skipped" '"instruction":"skipped","kind":"done"' --answer main.result=skipped
-walk "failed" '"instruction":"failed","kind":"done"' --answer main.result=failed
-walk "judged" 'label-pr.sh\" \"o/r#7\" \"bug\"' --answer main.result=unclear \
-  --answer judge_kind.kind=bug
+walk "labelled" '"instruction":"labelled","kind":"done"' --answer 'main.result={"word":"labelled"}'
+walk "skipped" '"instruction":"skipped","kind":"done"' --answer 'main.result={"word":"skipped"}'
+walk "failed" '"instruction":"failed","kind":"done"' --answer 'main.result={"word":"failed"}'
+walk "judged" 'label-pr.sh\" \"o/r#7\" \"bug\"' --answer 'main.result={"word":"unclear"}' \
+  --answer label/judge_kind.kind=bug
+walk "judged, failed" '"instruction":"failed","kind":"done"' \
+  --answer 'main.result={"word":"unclear"}' --answer label/judge_kind.kind=bug \
+  --answer 'label/judge_kind.result={"word":"failed"}'
 [ "$fail" -eq 0 ] && echo "ok: pr-label tests passed"
 exit "$fail"
