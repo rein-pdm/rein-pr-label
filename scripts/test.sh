@@ -73,9 +73,21 @@ LABEL_ERROR='HTTP 502'
 err=$(PATH="$tmp:$PATH" bash "$here/label-pr.sh" 'o/r#7' 2>&1 >/dev/null)
 LABEL_ERROR=
 case $err in
-  *'HTTP 502'*'of o/r#7. Check gh auth status'*'Run code: '[0-9]*) ;;
+  *'HTTP 502'*'of o/r#7. The line above has the cause'*'Run code: '[0-9]*) ;;
   *) echo "FAIL failure text: $err"; fail=1 ;;
 esac
+
+# says <name> <want stderr text> <label-pr.sh arguments...>
+says() {
+  name=$1 want=$2; shift 2
+  err=$(PATH="$tmp:$PATH" bash "$here/label-pr.sh" "$@" 2>&1 >/dev/null)
+  case $err in *"$want"*) ;; *) echo "FAIL $name: $err"; fail=1 ;; esac
+}
+says "bad link names itself" "'nope' is not a pull request link" nope
+says "bad kind names itself" "'wip' is not a kind" o/r#7 wip
+REPO=$write; says "skip: no label" "o/r has no label maintenance" o/r#7
+REPO=$read_only; says "skip: no rights" "may not label in o/r" o/r#7
+PR=$(pr 'fix: y' '' closed); says "skip: closed" "it is closed" o/r#7
 
 # walk <name> <want text> <answers...>
 walk() {

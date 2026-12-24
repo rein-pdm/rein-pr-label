@@ -25,7 +25,7 @@ The title gives the kind. A judgment is asked only when the title names none.
 
 ## Answer
 
-One word: `labelled`, `skipped` or `failed`. On a failure the script prints the cause and a run code. A caller goes on after `failed`, because a label never blocks.
+One word: `labelled`, `skipped` or `failed`. The script prints the reason of a skip on stderr, and the cause and a run code of a failure. A caller goes on after `failed`, because a label never blocks.
 
 ## Use
 
