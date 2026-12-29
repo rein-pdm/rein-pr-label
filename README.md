@@ -42,3 +42,7 @@ const label: "labelled" | "skipped" | "failed" = await pr_label(pr=pr);
 ```sh
 bash scripts/test.sh
 ```
+
+## License
+
+[PolyForm Shield 1.0.0](LICENSE).
