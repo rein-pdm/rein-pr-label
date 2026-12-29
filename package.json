@@ -1,6 +1,6 @@
 {
   "name": "pr-label",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Give a pull request one kind label: bug, enhancement, documentation or maintenance.",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
