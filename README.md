@@ -5,7 +5,7 @@ A [Rein](https://github.com/rein-lang/rein) program. It gives a pull request one
 ## Install
 
 ```sh
-rein install -g "pr-label@git+https://github.com/tupe12334/rein-pr-label.git#v0.2.0"
+rein install -g "pr-label@git+https://github.com/rein-pdm/rein-pr-label.git#v0.2.1"
 ```
 
 ## Labels
