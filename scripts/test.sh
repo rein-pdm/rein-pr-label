@@ -107,5 +107,10 @@ walk "judged, failed" '"instruction":"failed","kind":"done"' \
 walk "judged, still unclear" 'invalid value `unclear`' \
   --answer 'main.result={"word":"unclear"}' --answer judge_kind.kind=bug \
   --answer 'judge_kind.result={"word":"unclear"}'
+# The README installs this version from this repository, not an old release.
+pin=$(jq -r '"\(.repository | sub(":"; ".com/")).git#v\(.version)\""' "$here/../package.json")
+grep -qF "$pin" "$here/../README.md" ||
+  { echo "FAIL README does not install $pin"; fail=1; }
+
 [ "$fail" -eq 0 ] && echo "ok: pr-label tests passed"
 exit "$fail"
